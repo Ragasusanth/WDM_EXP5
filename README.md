@@ -22,72 +22,201 @@ The Boolean model in Information Retrieval (IR) is a fundamental model used for 
     <p>c) For each term in the query, it retrieves documents containing that term and performs Boolean operations (AND, OR, NOT) based on the query's structure.
 
 ### Program:
+```
+import numpy as np
+import pandas as pd
 
-    import numpy as np
-    import pandas as pd
-    class BooleanRetrieval:
-        def __init__(self):
-            self.index = {}
-            self.documents_matrix = None
+
+class BooleanRetrieval:
+
+    def __init__(self):
+        self.index = {}
+        self.documents_matrix = None
 
     def index_document(self, doc_id, text):
         terms = text.lower().split()
+
         print("Document -", doc_id, terms)
 
         for term in terms:
             if term not in self.index:
                 self.index[term] = set()
+
             self.index[term].add(doc_id)
 
     def create_documents_matrix(self, documents):
+
         terms = list(self.index.keys())
+
         num_docs = len(documents)
         num_terms = len(terms)
 
-        self.documents_matrix = np.zeros((num_docs, num_terms), dtype=int)
+        self.documents_matrix = np.zeros(
+            (num_docs, num_terms),
+            dtype=int
+        )
 
         for i, (doc_id, text) in enumerate(documents.items()):
+
             doc_terms = text.lower().split()
+
             for term in doc_terms:
+
                 if term in self.index:
+
                     term_id = terms.index(term)
+
                     self.documents_matrix[i, term_id] = 1
 
     def print_documents_matrix_table(self):
-        df = pd.DataFrame(self.documents_matrix, columns=self.index.keys())
+
+        df = pd.DataFrame(
+            self.documents_matrix,
+            columns=self.index.keys()
+        )
+
+        print("\nDocument-Term Matrix:")
         print(df)
 
     def print_all_terms(self):
-        print("All terms in the documents:")
+
+        print("\nAll terms in the documents:")
         print(list(self.index.keys()))
 
     def boolean_search(self, query):
-        # TYPE YOUR CODE HERE
 
+        query = query.lower().split()
+
+        all_documents = set()
+
+        for documents in self.index.values():
+            all_documents.update(documents)
+
+        if not query:
+            return set()
+
+        result = None
+        operation = "OR"
+
+        i = 0
+
+        while i < len(query):
+
+            term = query[i]
+
+            # AND operation
+            if term == "and":
+
+                operation = "AND"
+
+                i += 1
+
+                continue
+
+            # OR operation
+            if term == "or":
+
+                operation = "OR"
+
+                i += 1
+
+                continue
+
+            # NOT operation
+            if term == "not":
+
+                i += 1
+
+                if i < len(query):
+
+                    next_term = query[i]
+
+                    # Documents NOT containing the term
+                    term_result = (
+                        all_documents
+                        - self.index.get(next_term, set())
+                    )
+
+                    if result is None:
+
+                        result = term_result
+
+                    else:
+
+                        # Combine NOT with previous result
+                        result = result & term_result
+
+                i += 1
+
+                continue
+
+            # Normal search term
+            term_result = self.index.get(term, set())
+
+            if result is None:
+
+                result = term_result
+
+            elif operation == "AND":
+
+                result = result & term_result
+
+            elif operation == "OR":
+
+                result = result | term_result
+
+            operation = "OR"
+
+            i += 1
+
+        return result if result is not None else set()
+
+
+# Main program
 if __name__ == "__main__":
+
     indexer = BooleanRetrieval()
 
+    # Documents
     documents = {
         1: "Python is a programming language",
+
         2: "Information retrieval deals with finding information",
+
         3: "Boolean models are used in information retrieval"
     }
 
+    # Index all documents
     for doc_id, text in documents.items():
+
         indexer.index_document(doc_id, text)
 
+    # Create Document-Term Matrix
     indexer.create_documents_matrix(documents)
+
+    # Display Document-Term Matrix
     indexer.print_documents_matrix_table()
+
+    # Display all terms
     indexer.print_all_terms()
 
-    query = input("Enter your boolean query: ")
+    # Get Boolean query from user
+    query = input("\nEnter your boolean query: ")
+
+    # Perform Boolean search
     results = indexer.boolean_search(query)
+
+    # Display results
     if results:
-        print(f"Results for '{query}': {results}")
+
+        print(
+            f"Results for '{query}': {sorted(results)}"
+        )
+
     else:
+
         print("No results found for the query.")
-
-
+```
 ### Output:
 
 <img width="891" height="396" alt="image" src="https://github.com/user-attachments/assets/1ed992a0-0b68-42f3-be42-7404e96d44cb" />
