@@ -1,5 +1,5 @@
 ### EX5 Information Retrieval Using Boolean Model in Python
-### DATE: 
+### DATE: 26/11/2026
 ### AIM: To implement Information Retrieval Using Boolean Model in Python.
 ### Description:
 <div align = "justify">
@@ -90,4 +90,10 @@ if __name__ == "__main__":
 
 ### Output:
 
+<img width="891" height="396" alt="image" src="https://github.com/user-attachments/assets/1ed992a0-0b68-42f3-be42-7404e96d44cb" />
+<img width="503" height="49" alt="image" src="https://github.com/user-attachments/assets/ec284f7b-1d21-47ba-92c4-f6a9aa9d98e8" />
+<img width="575" height="55" alt="image" src="https://github.com/user-attachments/assets/c16f0b83-1f85-430f-81bd-5a2fd7bcf789" />
+
+
 ### Result:
+Thus, the Implementation of Information Retrieval Using Boolean Model in Python has successfully executed.
